@@ -24,7 +24,7 @@ app.use(express.json({ limit: '8mb' }));
 app.use(attacherUtilisateur);
 
 app.use('/uploads', express.static(dossierUploads(), { maxAge: '7d' }));
-app.use('/api', authRoutes);
+app.use('/api/auth', authRoutes);
 app.use('/api', boutiqueRoutes);
 app.use('/api', publicRoutes);
 app.use('/api', formationRoutes);
