@@ -19,7 +19,7 @@ function portLibre() {
   return new Promise((resolve, reject) => {
     const serveur = net.createServer();
     serveur.once('error', reject);
-    serveur.listen(0, '127.0.0.1', () => {
+    serveur.listen(0, '0.0.0.0', () => {
       const { port } = serveur.address();
       serveur.close(() => resolve(port));
     });
