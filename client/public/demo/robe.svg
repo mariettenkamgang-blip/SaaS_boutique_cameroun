@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Robe wax longue">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdf3e7"/>
+      <stop offset="1" stop-color="#f2ddc5"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="475" cy="120" r="96" fill="#e8a13c" opacity="0.28"/>
+  <circle cx="120" cy="470" r="120" fill="#14564b" opacity="0.14"/>
+  <path d="M300 96c-34 0-58 14-70 34l-42 62 52 36 24-36 -18 322h216l-18-322 24 36 52-36 -42-62c-12-20-36-34-70-34h-72z" fill="#1f3a7a"/>
+  <path d="M246 192h108l14 322H232z" fill="#26498f"/>
+  <g fill="#e8a13c">
+    <circle cx="270" cy="250" r="9"/><circle cx="310" cy="286" r="9"/><circle cx="262" cy="330" r="9"/>
+    <circle cx="306" cy="372" r="9"/><circle cx="268" cy="414" r="9"/><circle cx="312" cy="456" r="9"/>
+  </g>
+  <g fill="#f7e2c4" opacity="0.85">
+    <circle cx="296" cy="236" r="6"/><circle cx="272" cy="300" r="6"/><circle cx="304" cy="330" r="6"/>
+    <circle cx="270" cy="382" r="6"/><circle cx="308" cy="404" r="6"/><circle cx="286" cy="466" r="6"/>
+  </g>
+  <path d="M300 96c-18 20-26 46-24 76h48c2-30-6-56-24-76z" fill="#16295a"/>
+  <rect x="40" y="540" width="180" height="30" rx="15" fill="#14564b" opacity="0.1"/>
+</svg>

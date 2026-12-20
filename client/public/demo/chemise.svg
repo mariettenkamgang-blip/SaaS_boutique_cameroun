@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Chemise en pagne brodée">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef5f1"/>
+      <stop offset="1" stop-color="#d7e7df"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="130" cy="140" r="90" fill="#14564b" opacity="0.16"/>
+  <circle cx="480" cy="470" r="110" fill="#e8a13c" opacity="0.24"/>
+  <path d="M232 128l-84 44 34 92 44-22v270h148V242l44 22 34-92-84-44-68 34z" fill="#14564b"/>
+  <path d="M300 162l68-34 40 20-108 54-108-54 40-20z" fill="#0f4038"/>
+  <rect x="262" y="206" width="76" height="330" fill="#1a6355"/>
+  <g fill="#e8a13c" opacity="0.9">
+    <rect x="270" y="230" width="60" height="7" rx="3"/>
+    <rect x="270" y="270" width="60" height="7" rx="3"/>
+    <rect x="270" y="310" width="60" height="7" rx="3"/>
+  </g>
+  <g fill="#f4e5c8">
+    <circle cx="300" cy="230" r="6"/><circle cx="300" cy="270" r="6"/><circle cx="300" cy="310" r="6"/>
+    <circle cx="300" cy="350" r="6"/><circle cx="300" cy="390" r="6"/><circle cx="300" cy="430" r="6"/>
+  </g>
+  <path d="M232 128l-84 44 34 92 44-22z" fill="#1a6355"/>
+</svg>

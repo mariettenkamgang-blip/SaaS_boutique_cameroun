@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Ensemble deux pièces">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdf6e4"/>
+      <stop offset="1" stop-color="#f0e0bb"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="130" cy="130" r="88" fill="#c2410c" opacity="0.16"/>
+  <path d="M228 118l-64 40 28 74 40-18v106h136V214l40 18 28-74-64-40-72 30z" fill="#b5892b"/>
+  <path d="M300 150l72-32 52 34-124 46-124-46 52-34z" fill="#a07a25"/>
+  <rect x="220" y="330" width="160" height="196" rx="10" fill="#c99a3a"/>
+  <path d="M300 330v196" stroke="#a07a25" stroke-width="6"/>
+  <g fill="#8a5a12" opacity="0.65">
+    <rect x="244" y="352" width="46" height="6" rx="3"/><rect x="310" y="352" width="46" height="6" rx="3"/>
+    <rect x="244" y="382" width="46" height="6" rx="3"/><rect x="310" y="382" width="46" height="6" rx="3"/>
+    <rect x="244" y="412" width="46" height="6" rx="3"/><rect x="310" y="412" width="46" height="6" rx="3"/>
+  </g>
+  <rect x="258" y="470" width="84" height="44" rx="8" fill="#a07a25" opacity="0.5"/>
+</svg>
