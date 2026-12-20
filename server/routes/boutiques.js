@@ -44,16 +44,16 @@ function boutiquePossedee(req, res) {
 
 const COULEURS = ['#c2410c', '#0f766e', '#7c3aed', '#be123c', '#1d4ed8', '#b45309', '#166534', '#111827'];
 
-routeur.use(exigerAuth);
-
 /* ---------- Boutiques ---------- */
+/* L'authentification est appliquée route par route : ce routeur est monté sur /api,
+   un middleware de routeur bloquerait les routes publiques déclarées après lui. */
 
-routeur.get('/boutiques', (req, res) => {
+routeur.get('/boutiques', exigerAuth, (req, res) => {
   const boutiques = db().boutiques.filter((b) => b.utilisateurId === req.utilisateur.id);
   res.json({ boutiques });
 });
 
-routeur.post('/boutiques', (req, res) => {
+routeur.post('/boutiques', exigerAuth, (req, res) => {
   const nom = texte(req.body?.nom, 80);
   if (nom.length < 2) return res.status(400).json({ erreur: 'Le nom de la boutique est obligatoire.' });
 
@@ -77,7 +77,7 @@ routeur.post('/boutiques', (req, res) => {
   res.status(201).json({ boutique });
 });
 
-routeur.patch('/boutiques/:id', (req, res) => {
+routeur.patch('/boutiques/:id', exigerAuth, (req, res) => {
   const boutique = boutiquePossedee(req, res);
   if (!boutique) return undefined;
 
@@ -109,7 +109,7 @@ routeur.patch('/boutiques/:id', (req, res) => {
   return res.json({ boutique });
 });
 
-routeur.get('/boutiques/:id/statistiques', (req, res) => {
+routeur.get('/boutiques/:id/statistiques', exigerAuth, (req, res) => {
   const boutique = boutiquePossedee(req, res);
   if (!boutique) return undefined;
 
@@ -171,13 +171,13 @@ function lireProduit(corps, produit = {}) {
   };
 }
 
-routeur.get('/boutiques/:id/produits', (req, res) => {
+routeur.get('/boutiques/:id/produits', exigerAuth, (req, res) => {
   const boutique = boutiquePossedee(req, res);
   if (!boutique) return undefined;
   res.json({ produits: db().produits.filter((p) => p.boutiqueId === boutique.id).reverse() });
 });
 
-routeur.post('/boutiques/:id/produits', (req, res) => {
+routeur.post('/boutiques/:id/produits', exigerAuth, (req, res) => {
   const boutique = boutiquePossedee(req, res);
   if (!boutique) return undefined;
   const { erreur, valeur } = lireProduit(req.body);
@@ -194,7 +194,7 @@ routeur.post('/boutiques/:id/produits', (req, res) => {
   res.status(201).json({ produit });
 });
 
-routeur.patch('/produits/:id', (req, res) => {
+routeur.patch('/produits/:id', exigerAuth, (req, res) => {
   const produit = db().produits.find((p) => p.id === req.params.id);
   const boutique = produit && db().boutiques.find((b) => b.id === produit.boutiqueId);
   if (!produit || !boutique || boutique.utilisateurId !== req.utilisateur.id) {
@@ -207,7 +207,7 @@ routeur.patch('/produits/:id', (req, res) => {
   res.json({ produit });
 });
 
-routeur.delete('/produits/:id', (req, res) => {
+routeur.delete('/produits/:id', exigerAuth, (req, res) => {
   const produit = db().produits.find((p) => p.id === req.params.id);
   const boutique = produit && db().boutiques.find((b) => b.id === produit.boutiqueId);
   if (!produit || !boutique || boutique.utilisateurId !== req.utilisateur.id) {
@@ -222,13 +222,13 @@ routeur.delete('/produits/:id', (req, res) => {
 
 const STATUTS = ['en_attente', 'confirmee', 'expediee', 'livree', 'annulee'];
 
-routeur.get('/boutiques/:id/commandes', (req, res) => {
+routeur.get('/boutiques/:id/commandes', exigerAuth, (req, res) => {
   const boutique = boutiquePossedee(req, res);
   if (!boutique) return undefined;
   res.json({ commandes: db().commandes.filter((c) => c.boutiqueId === boutique.id).reverse() });
 });
 
-routeur.patch('/commandes/:id', (req, res) => {
+routeur.patch('/commandes/:id', exigerAuth, (req, res) => {
   const commande = db().commandes.find((c) => c.id === req.params.id);
   const boutique = commande && db().boutiques.find((b) => b.id === commande.boutiqueId);
   if (!commande || !boutique || boutique.utilisateurId !== req.utilisateur.id) {
@@ -255,7 +255,7 @@ const TYPES_IMAGE = {
 };
 const TAILLE_MAX = 3 * 1024 * 1024;
 
-routeur.post('/uploads', (req, res) => {
+routeur.post('/uploads', exigerAuth, (req, res) => {
   const donnees = String(req.body?.donnees || '');
   const correspondance = /^data:([^;]+);base64,(.+)$/s.exec(donnees);
   if (!correspondance) return res.status(400).json({ erreur: 'Image invalide.' });
