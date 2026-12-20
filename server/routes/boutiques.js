@@ -140,33 +140,37 @@ routeur.get('/boutiques/:id/statistiques', exigerAuth, (req, res) => {
 /* ---------- Produits ---------- */
 
 function lireProduit(corps, produit = {}) {
-  const nom = texte(corps?.nom, 120);
+  // Mise à jour partielle : un champ absent du corps conserve la valeur enregistrée.
+  const brut = (champ) => (corps?.[champ] !== undefined ? corps[champ] : produit[champ]);
+
+  const nom = texte(brut('nom'), 120);
   if (nom.length < 2) return { erreur: 'Le nom du produit est obligatoire.' };
-  const prix = Math.max(0, Math.round(nombre(corps?.prix, -1)));
-  if (!Number.isFinite(Number(corps?.prix)) || prix <= 0) {
+  const prixBrut = brut('prix');
+  const prix = Math.max(0, Math.round(nombre(prixBrut, -1)));
+  if (!Number.isFinite(Number(prixBrut)) || prix <= 0) {
     return { erreur: 'Indiquez un prix valide en FCFA.' };
   }
-  const images = Array.isArray(corps?.images)
-    ? corps.images.map((i) => texte(i, 500)).filter(Boolean).slice(0, 6)
-    : produit.images || [];
+  const images = Array.isArray(brut('images'))
+    ? brut('images').map((i) => texte(i, 500)).filter(Boolean).slice(0, 6)
+    : [];
+  const prixBarreBrut = brut('prixBarre');
 
   return {
     valeur: {
-      ...produit,
       nom,
-      description: texte(corps?.description, 1500),
+      description: texte(brut('description'), 1500),
       prix,
-      prixBarre: corps?.prixBarre ? Math.max(0, Math.round(nombre(corps.prixBarre, 0))) : 0,
-      categorie: texte(corps?.categorie, 60) || 'Autres',
-      tailles: Array.isArray(corps?.tailles)
-        ? corps.tailles.map((t) => texte(t, 20)).filter(Boolean).slice(0, 8)
-        : produit.tailles || [],
-      couleurs: Array.isArray(corps?.couleurs)
-        ? corps.couleurs.map((t) => texte(t, 30)).filter(Boolean).slice(0, 8)
-        : produit.couleurs || [],
+      prixBarre: prixBarreBrut ? Math.max(0, Math.round(nombre(prixBarreBrut, 0))) : 0,
+      categorie: texte(brut('categorie'), 60) || 'Autres',
+      tailles: Array.isArray(brut('tailles'))
+        ? brut('tailles').map((t) => texte(t, 20)).filter(Boolean).slice(0, 8)
+        : [],
+      couleurs: Array.isArray(brut('couleurs'))
+        ? brut('couleurs').map((t) => texte(t, 30)).filter(Boolean).slice(0, 8)
+        : [],
       images,
-      stock: Math.max(0, Math.round(nombre(corps?.stock, 0))),
-      actif: corps?.actif === undefined ? true : Boolean(corps.actif),
+      stock: Math.max(0, Math.round(nombre(brut('stock'), 0))),
+      actif: brut('actif') === undefined ? true : Boolean(brut('actif')),
     },
   };
 }
