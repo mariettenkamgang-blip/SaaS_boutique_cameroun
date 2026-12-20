@@ -1,0 +1,19 @@
+{
+  "name": "vendiflow-fashion-cameroun",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "VendiFlow Fashion Cameroon — SaaS e-commerce pour commerçants camerounais",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "build": "npm --prefix client install --no-audit --no-fund && npm --prefix client run build",
+    "test": "node scripts/smoke-test.mjs"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
